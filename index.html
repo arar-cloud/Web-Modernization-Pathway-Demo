@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskBoard Studio — Web Modernization Pathway Demo</title>
+    <!-- Deliberate secure-external-subresources: pinned versioned CDN CSS missing integrity/crossorigin -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/open-props@1.7.10/normalize.min.css"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="status-icon" aria-hidden="true"></span>
+        <span class="brand-name">TaskBoard Studio</span>
+      </div>
+      <div class="topbar-actions">
+        <search>
+          <form id="task-search-form" action="/search" method="GET">
+            <label class="sr-only" for="task-search-input">Search tasks</label>
+            <input
+              id="task-search-input"
+              name="q"
+              type="search"
+              placeholder="Filter tasks (press Enter)..."
+            />
+          </form>
+        </search>
+        <button id="theme-toggle-btn" type="button" aria-pressed="false">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <section class="panel" aria-labelledby="board-heading">
+        <div class="panel-header">
+          <h1 id="board-heading">Active Tasks</h1>
+          <label for="status-filter">Priority View</label>
+          <select id="status-filter" name="priorityView" required>
+            <option value="">Select priority filter</option>
+            <option value="all" selected>All Tasks</option>
+            <option value="todo">To Do</option>
+            <option value="doing">In Progress</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <div id="task-list" class="board-scroll" tabindex="0"></div>
+        <h2>Recent Activity</h2>
+        <ul id="activity-feed" class="activity-list"></ul>
+      </section>
+
+      <aside class="panel forms-column" aria-labelledby="account-heading">
+        <h2 id="account-heading">Workspace Sign-In</h2>
+        <!-- Deliberate autofill-sign-in-form: inputs missing autocomplete tokens -->
+        <form id="signin-form" action="/auth/login" method="POST">
+          <div class="field">
+            <label for="login-email">Work email</label>
+            <input id="login-email" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" minlength="8" required />
+          </div>
+          <button type="submit">Sign in</button>
+        </form>
+
+        <h2>Billing Address</h2>
+        <!-- Deliberate autofill-address-form: inputs missing autocomplete tokens -->
+        <form id="address-form" action="/billing/address" method="POST">
+          <div class="field">
+            <label for="street-line">Street address</label>
+            <input id="street-line" name="street" type="text" required />
+          </div>
+          <div class="field">
+            <label for="city-name">City</label>
+            <input id="city-name" name="city" type="text" required />
+          </div>
+          <div class="field">
+            <label for="postal-code">Postal code</label>
+            <input id="postal-code" name="postal" type="text" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label for="country-name">Country</label>
+            <input id="country-name" name="country" type="text" required />
+          </div>
+          <div class="field">
+            <label for="delivery-notes">Delivery notes</label>
+            <textarea id="delivery-notes" name="notes" required></textarea>
+          </div>
+          <button type="submit">Save billing address</button>
+        </form>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

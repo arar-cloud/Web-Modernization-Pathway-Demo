@@ -1,0 +1,38 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field input,
+.field textarea,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Deliberate validate-input-after-interaction: eager :invalid instead of :user-invalid */
+input:invalid,
+textarea:invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.35);
+}
+
+/* Deliberate select-menu-interaction/css-select-invalid: eager select:invalid */
+select:invalid {
+  border-color: #dc2626;
+}
