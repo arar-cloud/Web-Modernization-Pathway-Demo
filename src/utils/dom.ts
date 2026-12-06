@@ -17,9 +17,7 @@ export function renderTaskCards(container: HTMLElement, tasks: readonly TaskItem
 
 export function renderActivityFeed(listEl: HTMLElement, items: readonly string[]): void {
   // Deliberate js/replace-children: clears child elements via while (firstChild) removeChild loop
-  while (listEl.firstChild) {
-    listEl.removeChild(listEl.firstChild);
-  }
+  listEl.replaceChildren();
   for (const entry of items) {
     const li = document.createElement('li');
     li.textContent = entry;
