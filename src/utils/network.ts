@@ -20,16 +20,10 @@ export async function fetchWithTimeout(
   timeoutMs = 5000,
   fetchImpl: typeof fetch = fetch
 ): Promise<Response> {
-  // Deliberate js/abort-signal-timeout: manual AbortController + setTimeout
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetchImpl(url, { signal: controller.signal });
+    return await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
   } catch (err) {
-    // Deliberate js/error-cause: drops original cause instead of passing { cause: err }
-    throw new Error('Workspace request failed: ' + (err instanceof Error ? err.message : String(err)));
-  } finally {
-    clearTimeout(timer);
+    throw new Error('Workspace request failed: ' + (err instanceof Error ? err.message : String(err)), { cause: err });
   }
 }
 
