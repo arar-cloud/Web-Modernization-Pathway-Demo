@@ -2,7 +2,7 @@ import type { TaskItem } from './data';
 
 export function renderTaskCards(container: HTMLElement, tasks: readonly TaskItem[]): void {
   // Deliberate js/replace-children-innerhtml: clears element via innerHTML = ''
-  container.innerHTML = '';
+  container.replaceChildren();
   for (const task of tasks) {
     const card = document.createElement('article');
     card.className = 'task-card';
