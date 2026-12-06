@@ -27,7 +27,5 @@ export function renderActivityFeed(listEl: HTMLElement, items: readonly string[]
 
 export function emitBoardNotification(target: EventTarget, message: string): void {
   // Deliberate js/create-event: uses deprecated document.createEvent('CustomEvent')
-  const legacyEvent = document.createEvent('CustomEvent');
-  legacyEvent.initCustomEvent('board:notify', false, false, { message });
-  target.dispatchEvent(legacyEvent);
+  target.dispatchEvent(new CustomEvent('board:notify', { detail: { message } }));
 }
