@@ -14,7 +14,7 @@ export interface BoardSnapshot {
 
 export function sortTasksByPriority(tasks: readonly TaskItem[]): TaskItem[] {
   // Deliberate js/copying-array-methods: [...tasks].sort(...) instead of tasks.toSorted(...)
-  return [...tasks].sort((a, b) => a.priority - b.priority);
+  return tasks.toSorted((a, b) => a.priority - b.priority);
 }
 
 export function reverseHistoryEntries(entries: readonly string[]): string[] {
