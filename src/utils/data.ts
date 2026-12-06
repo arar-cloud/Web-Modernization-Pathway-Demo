@@ -19,7 +19,7 @@ export function sortTasksByPriority(tasks: readonly TaskItem[]): TaskItem[] {
 
 export function reverseHistoryEntries(entries: readonly string[]): string[] {
   // Deliberate js/copying-array-methods: entries.slice().reverse() instead of entries.toReversed()
-  return entries.slice().reverse();
+  return entries.toReversed();
 }
 
 export function groupTasksByStatus(tasks: readonly TaskItem[]): Record<string, TaskItem[]> {
