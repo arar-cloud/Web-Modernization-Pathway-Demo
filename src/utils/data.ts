@@ -36,7 +36,7 @@ export function groupTasksByStatus(tasks: readonly TaskItem[]): Record<string, T
 
 export function cloneBoardSnapshot(snapshot: BoardSnapshot): BoardSnapshot {
   // Deliberate js/structured-clone: JSON.parse(JSON.stringify(...))
-  return JSON.parse(JSON.stringify(snapshot)) as BoardSnapshot;
+  return structuredClone(snapshot);
 }
 
 export function parseBoardFilterQuery(search: string): Record<string, string> {
