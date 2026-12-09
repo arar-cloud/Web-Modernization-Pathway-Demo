@@ -13,13 +13,11 @@ export interface BoardSnapshot {
 }
 
 export function sortTasksByPriority(tasks: readonly TaskItem[]): TaskItem[] {
-  // Deliberate js/copying-array-methods: [...tasks].sort(...) instead of tasks.toSorted(...)
-  return [...tasks].sort((a, b) => a.priority - b.priority);
+  return tasks.toSorted((a, b) => a.priority - b.priority);
 }
 
 export function reverseHistoryEntries(entries: readonly string[]): string[] {
-  // Deliberate js/copying-array-methods: entries.slice().reverse() instead of entries.toReversed()
-  return entries.slice().reverse();
+  return entries.toReversed();
 }
 
 export function groupTasksByStatus(tasks: readonly TaskItem[]): Record<string, TaskItem[]> {
@@ -35,8 +33,7 @@ export function groupTasksByStatus(tasks: readonly TaskItem[]): Record<string, T
 }
 
 export function cloneBoardSnapshot(snapshot: BoardSnapshot): BoardSnapshot {
-  // Deliberate js/structured-clone: JSON.parse(JSON.stringify(...))
-  return JSON.parse(JSON.stringify(snapshot)) as BoardSnapshot;
+  return structuredClone(snapshot);
 }
 
 export function parseBoardFilterQuery(search: string): Record<string, string> {
